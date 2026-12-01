@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Guard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; }
+    nav { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #ddd; padding: .75rem; text-align: left; }
+    .status { font-weight: bold; }
+    .messages { padding: 0; list-style: none; }
+    .messages li { background: #eef; padding: .75rem; margin-bottom: .5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'invoice-list' %}">Invoices</a>
+    <a href="{% url 'invoice-upload' %}">Upload invoice</a>
+    <a href="{% url 'vendor-list' %}">Vendors</a>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+  </nav>
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</body>
+</html>

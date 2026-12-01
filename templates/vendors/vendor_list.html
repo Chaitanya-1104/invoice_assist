@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vendors</h1>
+<p><a href="{% url 'vendor-create' %}">Add vendor</a></p>
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th>Threshold</th></tr></thead>
+  <tbody>
+  {% for vendor in vendors %}
+    <tr><td>{{ vendor.name }}</td><td>{{ vendor.email|default:"-" }}</td><td>{{ vendor.alert_threshold_pct }}%</td></tr>
+  {% empty %}<tr><td colspan="3">No vendors yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
